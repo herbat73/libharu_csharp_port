@@ -7,8 +7,13 @@ Create PDF documents from code — no native DLLs, no P/Invoke, no external depe
 
 [![.NET Build and Test](https://github.com/herbat73/libharu_csharp_port/actions/workflows/dotnet_build_and_test.yml/badge.svg)](https://github.com/herbat73/libharu_csharp_port/actions/workflows/dotnet_build_and_test.yml)
 [![NuGet](https://img.shields.io/nuget/v/LibHaruSharp.svg)](https://www.nuget.org/packages/LibHaruSharp)
+[![NuGet downloads](https://img.shields.io/nuget/dt/LibHaruSharp.svg)](https://www.nuget.org/packages/LibHaruSharp)
 ![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4)
 [![License: Zlib/libpng](https://img.shields.io/badge/license-zlib%2Flibpng-blue)](#license)
+
+```powershell
+dotnet add package LibHaruSharp
+```
 
 </div>
 
