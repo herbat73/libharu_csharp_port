@@ -1,10 +1,40 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <PackageId>LibHaru csharp port</PackageId>
+        <RootNamespace>LibHaru</RootNamespace>
+        <AssemblyName>LibHaru</AssemblyName>
     </PropertyGroup>
+
+    <!-- NuGet package metadata -->
+    <PropertyGroup>
+        <PackageId>LibHaruSharp</PackageId>
+        <Version>1.0.0</Version>
+        <Authors>herbat73</Authors>
+        <Owners>herbat73</Owners>
+        <Copyright>Copyright (C) 1999-2006 Takeshi Kanno; 2007-2009 Antony Dovgal; 2026 Adam Adamczyk</Copyright>
+        <Title>LibHaru for C# - managed PDF generation library</Title>
+        <Description>A pure managed .NET port of the Haru Free PDF Library (libHaru). Create PDF documents from code with text, graphics, images, TrueType/Type1 fonts, CJK encodings, outlines, annotations, encryption and PDF/A metadata. No native dependencies.</Description>
+        <PackageTags>pdf;pdf-generation;libharu;haru;document;report;truetype;encryption;pdfa</PackageTags>
+        <PackageLicenseFile>LICENSE</PackageLicenseFile>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageProjectUrl>https://github.com/herbat73/libharu_csharp_port</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/herbat73/libharu_csharp_port</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageReleaseNotes>Initial release.</PackageReleaseNotes>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="..\README.md" Pack="true" PackagePath="\" />
+        <None Include="..\LICENSE" Pack="true" PackagePath="\" />
+    </ItemGroup>
 
 </Project>

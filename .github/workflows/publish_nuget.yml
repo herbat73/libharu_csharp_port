@@ -1,0 +1,36 @@
+name: Publish NuGet package
+
+# Publishes when a version tag such as v1.0.0 is pushed.
+on:
+  push:
+    tags: [ "v*.*.*" ]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # required for NuGet trusted publishing (OIDC)
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Resolve version from tag
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      - name: Test
+        run: dotnet test LibHaru.Tests/LibHaru.Tests.csproj -c Release
+      - name: Pack
+        run: dotnet pack LibHaru/LibHaru.csproj -c Release -o ./nupkg /p:Version=$VERSION /p:CI=true
+      - name: Log in to nuget.org (trusted publishing, no stored API key)
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: herbat73   # nuget.org profile name, not the email
+      - name: Push to nuget.org
+        run: dotnet nuget push "./nupkg/*.nupkg" --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: ./nupkg/*
